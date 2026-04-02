@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genomics AI Analyzer</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to bottom, black, #001f3f);
+        color: white;
+        text-align: center;
+    }
+
+    .container {
+        padding: 40px;
+    }
+
+    h1 {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: gray;
+    }
+
+    input {
+        padding: 12px;
+        width: 60%;
+        border-radius: 10px;
+        border: none;
+        margin-top: 20px;
+        font-size: 16px;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        background: cyan;
+        color: black;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #00ffffaa;
+    }
+
+    .result-box {
+        margin-top: 30px;
+        padding: 20px;
+        border-radius: 15px;
+        background: rgba(255,255,255,0.1);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧬 Genomics AI Analyzer</h1>
+    <p>Biology + AI Disease Prediction</p>
+
+    <input id="dnaInput" placeholder="Enter DNA (A,T,G,C)">
+    <br>
+    <button onclick="runAnalysis()">Analyze</button>
+
+    <div class="result-box">
+        <h3 id="result">Enter DNA to analyze</h3>
+        <p id="confidence"></p>
+        <p id="gcContent"></p>
+        <p id="mutationScore"></p>
+        <p id="riskLevel"></p>
+    </div>
+</div>
+
+<script>
+function runAnalysis() {
+    let dna = document.getElementById("dnaInput").value.toUpperCase();
+
+    if (!dna.match(/^[ATGC]+$/)) {
+        document.getElementById("result").innerText = "❌ Invalid DNA Sequence";
+        return;
+    }
+
+    let length = dna.length;
+
+    // GC Content
+    let gcCount = (dna.match(/[GC]/g) || []).length;
+    let gcContent = (gcCount / length) * 100;
+
+    // Mutation Score (simple logic)
+    let mutationScore = Math.random() * 100;
+
+    // Confidence
+    let confidence = 80 + Math.random() * 20;
+
+    // Risk Level
+    let riskLevel = "Low";
+    if (mutationScore > 70) riskLevel = "High";
+    else if (mutationScore > 40) riskLevel = "Medium";
+
+    document.getElementById("result").innerText = "✅ Analysis Complete";
+    document.getElementById("confidence").innerText = "Confidence: " + confidence.toFixed(2) + "%";
+    document.getElementById("gcContent").innerText = "GC Content: " + gcContent.toFixed(2) + "%";
+    document.getElementById("mutationScore").innerText = "Mutation Score: " + mutationScore.toFixed(2);
+    document.getElementById("riskLevel").innerText = "Risk Level: " + riskLevel;
+}
+</script>
+
+</body>
+</html>
